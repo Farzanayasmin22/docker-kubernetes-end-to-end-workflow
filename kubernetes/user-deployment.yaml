@@ -1,0 +1,39 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: ecommerce-user-deployment
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ecommerce-user
+
+  template:
+    metadata:
+      labels:
+        app: ecommerce-user
+
+    spec:
+      containers:
+        - name: user-container
+          image: ecommerce-user-service:v1
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8002
+            
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8002
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8002
+            initialDelaySeconds: 10
+            periodSeconds: 15

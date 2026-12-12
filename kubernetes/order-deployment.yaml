@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: ecommerce-order-deployment
+
+spec:
+  replicas: 1
+  selector:
+
+    matchLabels:
+      app: ecommerce-order
+
+  template:
+    metadata:
+      labels:
+        app: ecommerce-order
+
+    spec:
+      containers:
+        - name: order-container
+          image: ecommerce-order-service:v1
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8001
+
+          envFrom:
+            - configMapRef:
+                name: ecommerce-config
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8001
+
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8001
+              
+            initialDelaySeconds: 10
+            periodSeconds: 15

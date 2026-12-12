@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ecommerce-product-service
+spec:
+  type: ClusterIP
+  selector:
+    app: ecommerce-product
+  ports:
+    - port: 8000
+      targetPort: 8000
